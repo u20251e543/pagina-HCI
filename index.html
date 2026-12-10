@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BetPlay Arena — Apuestas Deportivas &amp; Analítica Inteligente</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Principio HCI: Consistencia y estándares (Menú superior fijo con acceso directo y estado activo visible) -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#inicio" class="brand-logo" data-target="inicio" aria-label="BetPlay Arena - Ir al inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#111111"/>
+            <path d="M8 22L13 10H19L24 22H20.5L19.4 19.2H12.6L11.5 22H8ZM13.7 16.4H18.3L16 10.8L13.7 16.4Z" fill="#FF4D00"/>
+            <circle cx="24" cy="8" r="3" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-text">BETPLAY <strong>ARENA</strong></span>
+      </a>
+
+      <div class="header-right">
+        <div class="user-wallet-pill" aria-label="Saldo disponible actual">
+          <span class="wallet-label">Saldo</span>
+          <strong class="wallet-amount" id="global-balance">S/ 450.00</strong>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú de navegación">
+          ☰
+        </button>
+      </div>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link active" data-target="inicio">Inicio</a></li>
+          <li><a href="#pantalla1" class="nav-link" data-target="pantalla1">Pantalla 1 · Multideporte</a></li>
+          <li><a href="#pantalla2" class="nav-link" data-target="pantalla2">Pantalla 2 · Guiada</a></li>
+          <li><a href="#pantalla3" class="nav-link" data-target="pantalla3">Pantalla 3 · Analítica</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- =====================================================================
+         SECCIÓN INICIO: HUB PRINCIPAL ESTILO BETANO
+         ===================================================================== -->
+    <section id="inicio" class="view-section active" aria-labelledby="titulo-inicio">
+      <!-- Hero Banner con gráfico vectorial deportivo integrado -->
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="live-pill"><span class="pulse-dot" aria-hidden="true"></span> EN VIVO · TEMPORADA 2026</span>
+          <h1 id="titulo-inicio">BETPLAY ARENA</h1>
+          <p class="hero-subtitle">
+            Consulta eventos en tiempo real, compara cuotas claras, entiende las estadísticas sin jerga compleja y controla tus apuestas con asistencia de IA transparente.
+          </p>
+          <div class="hero-metrics">
+            <div class="hero-metric-item">
+              <strong>+140</strong>
+              <span>Eventos hoy</span>
+            </div>
+            <div class="hero-metric-item">
+              <strong>3</strong>
+              <span>Vistas adaptadas</span>
+            </div>
+            <div class="hero-metric-item">
+              <strong>100%</strong>
+              <span>Control del usuario</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn-accent nav-trigger" data-target="pantalla1">Explorar partidos en vivo</button>
+            <button type="button" class="btn-secondary nav-trigger" data-target="pantalla2">Probar vista simplificada</button>
+          </div>
+        </div>
+
+        <!-- Ilustración SVG estilo deportivo de estadio / marcador -->
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 220" class="hero-svg" role="img" aria-label="Ilustración de marcador deportivo BetPlay Arena">
+            <defs>
+              <linearGradient id="pitchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1A1A1D"/>
+                <stop offset="100%" stop-color="#2D2D32"/>
+              </linearGradient>
+              <linearGradient id="orangeGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FF4D00"/>
+                <stop offset="100%" stop-color="#FF7A00"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="348" height="208" rx="18" fill="url(#pitchGrad)" stroke="#111111" stroke-width="2"/>
+            <!-- Líneas de cancha sutiles -->
+            <line x1="180" y1="20" x2="180" y2="200" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+            <circle cx="180" cy="110" r="38" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2" fill="none"/>
+            <!-- Encabezado marcador -->
+            <rect x="24" y="22" width="110" height="24" rx="12" fill="url(#orangeGlow)"/>
+            <text x="79" y="38" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle" font-family="system-ui">CHAMPIONS · 67'</text>
+            <text x="330" y="38" fill="#FFFFFF" fill-opacity="0.8" font-size="11" font-weight="700" text-anchor="end" font-family="system-ui">CUOTA MEJORADA</text>
+            <!-- Escudo Local -->
+            <circle cx="88" cy="106" r="28" fill="#FFFFFF"/>
+            <path d="M88 86L104 94V110C104 120 96 126 88 129C80 126 72 120 72 110V94L88 86Z" fill="#111111"/>
+            <text x="88" y="113" fill="#FF4D00" font-size="13" font-weight="900" text-anchor="middle" font-family="system-ui">RMA</text>
+            <!-- Marcador central -->
+            <text x="180" y="114" fill="#FFFFFF" font-size="30" font-weight="900" text-anchor="middle" font-family="system-ui">2 - 1</text>
+            <text x="180" y="134" fill="#FF7A00" font-size="11" font-weight="700" text-anchor="middle" font-family="system-ui">2do Tiempo</text>
+            <!-- Escudo Visitante -->
+            <circle cx="272" cy="106" r="28" fill="#FFFFFF"/>
+            <path d="M272 86L288 94V110C288 120 280 126 272 129C264 126 256 120 256 110V94L272 86Z" fill="#FF4D00"/>
+            <text x="272" y="113" fill="#FFFFFF" font-size="13" font-weight="900" text-anchor="middle" font-family="system-ui">FCB</text>
+            <!-- Cuotas inferiores -->
+            <rect x="24" y="162" width="96" height="34" rx="8" fill="#FFFFFF"/>
+            <text x="40" y="183" fill="#555555" font-size="11" font-weight="700" font-family="system-ui">1</text>
+            <text x="106" y="183" fill="#111111" font-size="13" font-weight="900" text-anchor="end" font-family="system-ui">1.72</text>
+
+            <rect x="132" y="162" width="96" height="34" rx="8" fill="#FFFFFF"/>
+            <text x="148" y="183" fill="#555555" font-size="11" font-weight="700" font-family="system-ui">X</text>
+            <text x="214" y="183" fill="#111111" font-size="13" font-weight="900" text-anchor="end" font-family="system-ui">3.65</text>
+
+            <rect x="240" y="162" width="96" height="34" rx="8" fill="url(#orangeGlow)"/>
+            <text x="256" y="183" fill="#FFFFFF" font-size="11" font-weight="700" font-family="system-ui">2</text>
+            <text x="322" y="183" fill="#FFFFFF" font-size="13" font-weight="900" text-anchor="end" font-family="system-ui">4.20</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Principio HCI: Reconocimiento antes que recuerdo (3 tarjetas claras para elegir cada experiencia) -->
+      <div class="section-heading-bar">
+        <h2>Experiencias diseñadas por segmento de usuario</h2>
+        <span class="heading-tag">Diseño Centrado en el Usuario (HCI)</span>
+      </div>
+
+      <div class="cards-grid">
+        <article class="segment-card">
+          <div class="segment-card-top">
+            <span class="card-num">01</span>
+            <span class="card-pill">Multideporte</span>
+          </div>
+          <h3>Seguidor de varios deportes</h3>
+          <p>Cambia al instante entre Fútbol, Tenis y Básquet con códigos visuales por color, notificaciones mixtas organizadas y boleto de resumen en vivo.</p>
+          <ul class="card-features">
+            <li>Cuotas rápidas 1 · X · 2 con cálculo de retorno</li>
+            <li>Avisos diferenciados por color de disciplina</li>
+            <li>Filtro inteligente de IA con confirmación</li>
+          </ul>
+          <button type="button" class="btn-accent nav-trigger" data-target="pantalla1">Abrir Pantalla 1 →</button>
+        </article>
+
+        <article class="segment-card">
+          <div class="segment-card-top">
+            <span class="card-num">02</span>
+            <span class="card-pill">Simplificada</span>
+          </div>
+          <h3>Usuarios con dificultades en la plataforma</h3>
+          <p>Interfaz despejada y guiada: carrusel de próximos partidos, confirmación en dos pasos para prevenir errores y Asistente IA en lenguaje sencillo.</p>
+          <ul class="card-features">
+            <li>Notificaciones reducidas solo a lo esencial</li>
+            <li>Asistente IA que traduce términos y cuotas</li>
+            <li>Gráfico visual de tendencia fácil de leer</li>
+          </ul>
+          <button type="button" class="btn-accent nav-trigger" data-target="pantalla2">Abrir Pantalla 2 →</button>
+        </article>
+
+        <article class="segment-card">
+          <div class="segment-card-top">
+            <span class="card-num">03</span>
+            <span class="card-pill">Analítica Pro</span>
+          </div>
+          <h3>Usuarios con necesidades modernas</h3>
+          <p>Panel completo con historial auditable de apuestas recientes, consultor de datos impulsado por IA y línea de tiempo comparativa de equipos.</p>
+          <ul class="card-features">
+            <li>Tabla interactiva con filtros y balance neto</li>
+            <li>Consultas de IA sobre historial y rendimiento</li>
+            <li>Línea de tiempo por jornadas con métricas</li>
+          </ul>
+          <button type="button" class="btn-accent nav-trigger" data-target="pantalla3">Abrir Pantalla 3 →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 1: SEGUIDOR DE VARIOS DEPORTES
+         ===================================================================== -->
+    <section id="pantalla1" class="view-section" aria-labelledby="titulo-p1" hidden>
+      <div class="view-header-row">
+        <div>
+          <span class="segment-badge">PANTALLA 1 · SEGUIDOR DE VARIOS DEPORTES</span>
+          <h1 id="titulo-p1" class="view-title">Centro Multideporte en Vivo</h1>
+        </div>
+        <button type="button" class="btn-secondary btn-sm nav-trigger" data-target="inicio">← Volver al inicio</button>
+      </div>
+
+      <div class="app-workspace" id="p1-theme-container" data-sport="todos">
+        <!-- Zona 1: Encabezado interno BETPLAY ARENA + menú de cambio visual -->
+        <div class="wireframe-topbar">
+          <div class="topbar-brand-group">
+            <span class="wireframe-title">BETPLAY ARENA</span>
+            <span class="live-tag-mini">● 3 deportes activos</span>
+          </div>
+          <button type="button" class="icon-btn" id="p1-drawer-btn" aria-label="Menú lateral de presentación por deporte" aria-expanded="false">
+            ☰ <span>Temas</span>
+          </button>
+        </div>
+
+        <!-- Panel desplegable para cambiar presentación visual por deporte -->
+        <div id="p1-drawer" class="inline-panel" hidden>
+          <p class="panel-title"><strong>Cambiar presentación visual y filtrar por deporte:</strong></p>
+          <div class="btn-group">
+            <button type="button" class="btn-secondary btn-sm sport-switch active-chip" data-sport="todos">🏆 Todos</button>
+            <button type="button" class="btn-secondary btn-sm sport-switch" data-sport="futbol">⚽ Fútbol</button>
+            <button type="button" class="btn-secondary btn-sm sport-switch" data-sport="tenis">🎾 Tenis</button>
+            <button type="button" class="btn-secondary btn-sm sport-switch" data-sport="basket">🏀 Básquet</button>
+          </div>
+        </div>
+
+        <!-- Zona 2: Selector de Deporte + Notificaciones mixtas por color -->
+        <div class="p1-subbar">
+          <div class="sport-selector-box">
+            <label for="select-deporte-p1">Deporte:</label>
+            <select id="select-deporte-p1" class="inline-select">
+              <option value="todos">Todos los deportes (3)</option>
+              <option value="futbol">⚽ Fútbol</option>
+              <option value="tenis">🎾 Tenis</option>
+              <option value="basket">🏀 Básquet</option>
+            </select>
+          </div>
+
+          <div class="sport-pills-desktop" role="group" aria-label="Filtro rápido de deportes">
+            <button type="button" class="pill-filter active" data-sport="todos">Todos</button>
+            <button type="button" class="pill-filter" data-sport="futbol">⚽ Fútbol</button>
+            <button type="button" class="pill-filter" data-sport="tenis">🎾 Tenis</button>
+            <button type="button" class="pill-filter" data-sport="basket">🏀 Básquet</button>
+          </div>
+
+          <!-- Principio HCI: Visibilidad del estado del sistema (Notificaciones separadas por color) -->
+          <button type="button" class="icon-btn notif-bubble" id="p1-notif-btn" aria-label="Ver notificaciones mixtas por deporte" aria-expanded="false">
+            🔔 <span>Avisos</span> <span class="notif-dot" aria-hidden="true">3</span>
+          </button>
+        </div>
+
+        <!-- Panel de notificaciones mixtas separadas por color -->
+        <div id="p1-notif-panel" class="inline-panel" hidden>
+          <div class="panel-header-flex">
+            <strong>Notificaciones mixtas (identificadas por color):</strong>
+            <button type="button" class="btn-secondary btn-sm" id="p1-close-notif">Cerrar</button>
+          </div>
+          <ul class="color-notif-list" id="p1-notif-list">
+            <li class="notif-futbol" data-hour="18">
+              <span class="notif-badge bg-futbol">FÚTBOL</span>
+              <div><strong>Alianza Lima vs Universitario</strong> · Inicia en 15 min (18:00). Alineaciones confirmadas.</div>
+            </li>
+            <li class="notif-tenis" data-hour="16">
+              <span class="notif-badge bg-tenis">TENIS</span>
+              <div><strong>C. Alcaraz vs J. Sinner</strong> · En vivo 2do Set (6-4, 3-2). Cuota mejorada disponible.</div>
+            </li>
+            <li class="notif-basket" data-hour="20">
+              <span class="notif-badge bg-basket">BÁSQUET</span>
+              <div><strong>LA Lakers vs Boston Celtics</strong> · Hoy 20:30. Baja confirmada en la banca visitante.</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Grid adaptable: 1 columna en celular, 2 columnas en PC (Partidos + Boleto Resumen/IA) -->
+        <div class="responsive-split">
+          <!-- Zona 3: Tarjetas de partidos con escudos SVG, cuotas interactivas y franja lateral de color -->
+          <div class="matches-stack" id="p1-matches-list">
+            <!-- Partido 1: Fútbol -->
+            <article class="match-card" data-sport-type="futbol">
+              <div class="match-info">
+                <div class="match-meta-top">
+                  <span class="league-tag tag-futbol">⚽ LIGA 1 PERÚ · HOY 18:00</span>
+                  <span class="match-date">10/12/26</span>
+                </div>
+                <div class="teams-row">
+                  <div class="team-badge-item">
+                    <svg class="team-crest" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3L27 8V17C27 23 22 27 16 29C10 27 5 23 5 17V8L16 3Z" fill="#1E3A8A"/><path d="M11 6V26M16 4V28M21 6V26" stroke="#FFFFFF" stroke-width="2"/></svg>
+                    <strong>Alianza Lima</strong>
+                  </div>
+                  <span class="vs-chip">VS</span>
+                  <div class="team-badge-item">
+                    <svg class="team-crest" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3L27 8V17C27 23 22 27 16 29C10 27 5 23 5 17V8L16 3Z" fill="#991B1B"/><text x="16" y="21" fill="#FEF3C7" font-size="13" font-weight="900" text-anchor="middle" font-family="system-ui">U</text></svg>
+                    <strong>Universitario</strong>
+                  </div>
+                </div>
+                <div class="odds-grid" role="group" aria-label="Cuotas Alianza Lima vs Universitario">
+                  <button type="button" class="odd-btn select-match-btn" data-match="Alianza Lima vs Universitario" data-pick="Gana Alianza Lima (1)" data-odd="2.15">
+                    <span class="odd-label">1 · Local</span>
+                    <strong class="odd-value">2.15</strong>
+                  </button>
+                  <button type="button" class="odd-btn select-match-btn" data-match="Alianza Lima vs Universitario" data-pick="Empate (X)" data-odd="3.10">
+                    <span class="odd-label">X · Empate</span>
+                    <strong class="odd-value">3.10</strong>
+                  </button>
+                  <button type="button" class="odd-btn select-match-btn" data-match="Alianza Lima vs Universitario" data-pick="Gana Universitario (2)" data-odd="3.45">
+                    <span class="odd-label">2 · Visita</span>
+                    <strong class="odd-value">3.45</strong>
+                  </button>
+                </div>
+              </div>
+              <div class="match-color-strip strip-futbol" title="Disciplina: Fútbol"></div>
+            </article>
+
+            <!-- Partido 2: Tenis -->
+            <article class="match-card" data-sport-type="tenis">
+              <div class="match-info">
+                <div class="match-meta-top">
+                  <span class="league-tag tag-tenis">🎾 ATP FINALS · EN VIVO (SET 2)</span>
+                  <span class="match-date">10/12/26</span>
+                </div>
+                <div class="teams-row">
+                  <div class="team-badge-item">
+                    <svg class="team-crest" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#B45309"/><text x="16" y="20" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle" font-family="system-ui">CA</text></svg>
+                    <strong>C. Alcaraz</strong>
+                  </div>
+                  <span class="vs-chip live-score-chip">6-4 · 3-2</span>
+                  <div class="team-badge-item">
+                    <svg class="team-crest" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#111111"/><text x="16" y="20" fill="#FF7A00" font-size="11" font-weight="800" text-anchor="middle" font-family="system-ui">JS</text></svg>
+                    <strong>J. Sinner</strong>
+                  </div>
+                </div>
+                <div class="odds-grid odds-2col" role="group" aria-label="Cuotas Carlos Alcaraz vs Jannik Sinner">
+                  <button type="button" class="odd-btn select-match-btn" data-match="C. Alcaraz vs J. Sinner" data-pick="Gana C. Alcaraz" data-odd="1.68">
+                    <span class="odd-label">Ganador · Alcaraz</span>
+                    <strong class="odd-value">1.68</strong>
+                  </button>
+                  <button type="button" class="odd-btn select-match-btn" data-match="C. Alcaraz vs J. Sinner" data-pick="Gana J. Sinner" data-odd="2.20">
+                    <span class="odd-label">Ganador · Sinner</span>
+                    <strong class="odd-value">2.20</strong>
+                  </button>
+                </div>
+              </div>
+              <div class="match-color-strip strip-tenis" title="Disciplina: Tenis"></div>
+            </article>
+
+            <!-- Partido 3: Básquet -->
+            <article class="match-card" data-sport-type="basket">
+              <div class="match-info">
+                <div class="match-meta-top">
+                  <span class="league-tag tag-basket">🏀 NBA TEMPORADA REGULAR · 20:30</span>
+                  <span class="match-date">10/12/26</span>
+                </div>
+                <div class="teams-row">
+                  <div class="team-badge-item">
+                    <svg class="team-crest" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#581C87"/><text x="16" y="20" fill="#FACC15" font-size="10" font-weight="900" text-anchor="middle" font-family="system-ui">LAL</text></svg>
+                    <strong>LA Lakers</strong>
+                  </div>
+                  <span class="vs-chip">VS</span>
+                  <div class="team-badge-item">
+                    <svg class="team-crest" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#15803D"/><text x="16" y="20" fill="#FFFFFF" font-size="10" font-weight="900" text-anchor="middle" font-family="system-ui">BOS</text></svg>
+                    <strong>Boston Celtics</strong>
+                  </div>
+                </div>
+                <div class="odds-grid odds-2col" role="group" aria-label="Cuotas LA Lakers vs Boston Celtics">
+                  <button type="button" class="odd-btn select-match-btn" data-match="LA Lakers vs Boston Celtics" data-pick="Gana LA Lakers" data-odd="2.35">
+                    <span class="odd-label">1 · LA Lakers</span>
+                    <strong class="odd-value">2.35</strong>
+                  </button>
+                  <button type="button" class="odd-btn select-match-btn" data-match="LA Lakers vs Boston Celtics" data-pick="Gana Boston Celtics" data-odd="1.62">
+                    <span class="odd-label">2 · Boston Celtics</span>
+                    <strong class="odd-value">1.62</strong>
+                  </button>
+                </div>
+              </div>
+              <div class="match-color-strip strip-basket" title="Disciplina: Básquet"></div>
+            </article>
+          </div>
+
+          <!-- Columna lateral en PC / inferior en celular: RESUMEN (Boleto) + IA -->
+          <div class="side-column">
+            <!-- Zona 4: Caja RESUMEN interactiva estilo BetSlip -->
+            <div class="summary-box">
+              <div class="summary-header">
+                <h2>RESUMEN DE SELECCIÓN</h2>
+                <button type="button" class="link-clear" id="p1-clear-slip">Limpiar</button>
+              </div>
+              <div id="p1-summary-content" class="summary-empty">
+                <p id="p1-summary-text">Haz clic en cualquier cuota (1 · X · 2) para agregar un evento a tu resumen y calcular el retorno potencial.</p>
+              </div>
+              <div class="stake-row">
+                <label for="p1-stake-input">Monto (S/):</label>
+                <input type="number" id="p1-stake-input" class="text-input stake-input" value="20" min="5" max="450" step="5">
+              </div>
+              <div class="return-preview">
+                <span>Ganancia potencial:</span>
+                <strong id="p1-potential-win">S/ 0.00</strong>
+              </div>
+              <button type="button" class="btn-accent btn-full" id="p1-save-ticket">Guardar en mi resumen</button>
+              <div id="p1-feedback-msg" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+            </div>
+
+            <!-- Funcionalidad de IA con borde punteado y controles de transparencia -->
+            <aside class="ia-box" aria-label="Filtro inteligente multideporte con IA">
+              <div class="ia-header">
+                <div class="ia-title-wrap">
+                  <span class="ia-badge">IA</span>
+                  <strong>Filtro inteligente multideporte</strong>
+                </div>
+                <label class="switch-label" for="p1-ia-toggle">
+                  <input type="checkbox" id="p1-ia-toggle" checked>
+                  <span>Activa</span>
+                </label>
+              </div>
+              <div id="p1-ia-body">
+                <p class="ia-desc">Detectamos que sigues <strong>Fútbol, Tenis y Básquet</strong>. ¿Deseas ordenar tus alertas mixtas por horario más próximo (16:00 → 20:30)?</p>
+                <div class="ia-controls">
+                  <button type="button" class="btn-accent btn-sm" id="p1-ia-apply">Ordenar alertas</button>
+                  <button type="button" class="btn-secondary btn-sm" id="p1-ia-why">¿Por qué veo esto?</button>
+                  <button type="button" class="btn-secondary btn-sm" id="p1-ia-dismiss">No me interesa</button>
+                </div>
+                <p id="p1-ia-explanation" class="ia-note" hidden>
+                  <strong>Transparencia IA:</strong> Esta sugerencia aparece porque consultaste partidos de 3 disciplinas distintas en esta sesión. No modifica tus apuestas.
+                </p>
+                <!-- Principio HCI: Control humano / confirmación obligatoria antes de ejecutar acción de IA -->
+                <div id="p1-ia-confirm-box" class="ia-confirm" hidden>
+                  <p>¿Confirmas que deseas reorganizar tu panel de notificaciones cronológicamente?</p>
+                  <div class="btn-group">
+                    <button type="button" class="btn-accent btn-sm" id="p1-ia-confirm-yes">Sí, confirmar</button>
+                    <button type="button" class="btn-secondary btn-sm" id="p1-ia-confirm-no">Cancelar</button>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 2: USUARIOS CON DIFICULTADES EN LA PLATAFORMA
+         ===================================================================== -->
+    <section id="pantalla2" class="view-section" aria-labelledby="titulo-p2" hidden>
+      <div class="view-header-row">
+        <div>
+          <span class="segment-badge">PANTALLA 2 · EXPERIENCIA GUIADA Y SIMPLIFICADA</span>
+          <h1 id="titulo-p2" class="view-title">Vista Clara con Asistente IA</h1>
+        </div>
+        <button type="button" class="btn-secondary btn-sm nav-trigger" data-target="inicio">← Volver al inicio</button>
+      </div>
+
+      <div class="app-workspace">
+        <!-- Zona 1: Encabezado BETPLAY ARENA + menú de ayuda y juego responsable -->
+        <div class="wireframe-topbar">
+          <div class="topbar-brand-group">
+            <span class="wireframe-title">BETPLAY ARENA</span>
+            <span class="calm-tag">Modo Lectura Clara</span>
+          </div>
+          <button type="button" class="icon-btn" id="p2-help-menu-btn" aria-label="Opciones de ayuda y juego responsable" aria-expanded="false">
+            ☰ <span>Ayuda</span>
+          </button>
+        </div>
+
+        <div id="p2-help-panel" class="inline-panel" hidden>
+          <div class="panel-header-flex">
+            <strong>Controles de juego responsable y calma visual:</strong>
+            <button type="button" class="btn-secondary btn-sm" id="p2-close-help">Cerrar</button>
+          </div>
+          <p class="panel-text">• Notificaciones reducidas: Solo recibirás alertas de partidos que tú selecciones.<br>• Límite diario activo: S/ 50.00 (puedes ajustarlo en cualquier momento).</p>
+        </div>
+
+        <!-- Zona 2: Próximos partidos (Carrusel horizontal con 3 bloques + flecha >) -->
+        <div class="p2-section">
+          <div class="p2-row-header">
+            <div>
+              <h2>1. Próximos partidos</h2>
+              <p class="section-helper">Toca una tarjeta o usa la flecha derecha para cambiar de encuentro.</p>
+            </div>
+            <button type="button" class="icon-btn notif-bubble" id="p2-notif-btn" aria-label="Ver recordatorio esencial" aria-expanded="false">
+              💬 <span>1 aviso</span>
+            </button>
+          </div>
+
+          <div id="p2-notif-panel" class="inline-panel" hidden>
+            <p><strong>Aviso esencial:</strong> Recuerda revisar la confirmación antes de registrar cualquier jugada.</p>
+          </div>
+
+          <div class="carousel-wrapper">
+            <div class="carousel-track" id="p2-carousel">
+              <button type="button" class="carousel-card active-slot"
+                data-team="Real Madrid vs FC Barcelona"
+                data-time="Hoy · 19:00 · Estadio Santiago Bernabéu"
+                data-odd="1.85"
+                data-points="10,72 52,58 94,64 136,48 178,42 220,30 250,22"
+                data-stat="Real Madrid ganó 4 de sus últimos 5 partidos como local y promedia 2.4 goles por encuentro.">
+                <span class="c-sport">⚽ Fútbol</span>
+                <strong>Real Madrid vs Barça</strong>
+                <span class="c-time">Hoy 19:00 · Cuota 1.85</span>
+              </button>
+
+              <button type="button" class="carousel-card"
+                data-team="Man. City vs Arsenal"
+                data-time="Mañana · 14:30 · Etihad Stadium"
+                data-odd="1.92"
+                data-points="10,60 52,55 94,45 136,52 178,38 220,40 250,28"
+                data-stat="Manchester City mantiene 72% de posesión promedio y solo recibió 3 goles en las últimas 5 fechas.">
+                <span class="c-sport">⚽ Premier</span>
+                <strong>Man. City vs Arsenal</strong>
+                <span class="c-time">Mañana 14:30 · Cuota 1.92</span>
+              </button>
+
+              <button type="button" class="carousel-card"
+                data-team="Perú vs Colombia"
+                data-time="Sábado · 20:00 · Estadio Nacional"
+                data-odd="2.40"
+                data-points="10,76 52,70 94,62 136,65 178,50 220,44 250,36"
+                data-stat="En 3 de los últimos 4 partidos en Lima se marcaron menos de 2.5 goles en total.">
+                <span class="c-sport">⚽ Selección</span>
+                <strong>Perú vs Colombia</strong>
+                <span class="c-time">Sábado 20:00 · Cuota 2.40</span>
+              </button>
+            </div>
+            <button type="button" class="carousel-arrow" id="p2-next-slide" aria-label="Ver siguiente partido">›</button>
+          </div>
+
+          <!-- Principio HCI: Prevención de errores (Confirmación explícita en 2 pasos) -->
+          <div class="confirm-action-bar">
+            <div>
+              <strong id="p2-selected-match-label">Real Madrid vs FC Barcelona</strong>
+              <span class="muted-inline" id="p2-selected-time">Hoy · 19:00 · Estadio Santiago Bernabéu</span>
+            </div>
+            <button type="button" class="btn-accent" id="p2-preconfirm-btn">Preparar jugada sencilla (S/ 10)</button>
+          </div>
+
+          <div id="p2-confirm-dialog" class="confirm-card" hidden>
+            <p><strong>Paso 2 de 2 · Confirmación clara:</strong> Estás por registrar <strong>S/ 10.00</strong> en <strong id="p2-confirm-match-name">Real Madrid vs FC Barcelona</strong> (cuota <strong id="p2-confirm-odd">1.85</strong>). Ningún cobro se realiza hasta que pulses confirmar.</p>
+            <div class="btn-group">
+              <button type="button" class="btn-accent btn-sm" id="p2-final-confirm">✓ Confirmar jugada</button>
+              <button type="button" class="btn-secondary btn-sm" id="p2-cancel-confirm">Cancelar sin cambios</button>
+            </div>
+          </div>
+          <div id="p2-status-msg" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="responsive-split">
+          <!-- Zona 3: ASISTENTE IA (Contenedor redondeado con borde punteado y controles) -->
+          <aside class="ia-box ia-pill-style" aria-label="Asistente IA para explicar términos">
+            <div class="ia-header">
+              <div class="ia-title-wrap">
+                <span class="ia-badge">IA</span>
+                <strong>ASISTENTE IA · LENGUAJE SIMPLE</strong>
+              </div>
+              <label class="switch-label" for="p2-ia-toggle">
+                <input type="checkbox" id="p2-ia-toggle" checked>
+                <span>Activa</span>
+              </label>
+            </div>
+            <div id="p2-ia-body">
+              <p class="ia-desc">¿No entiendes una cuota o término deportivo? Pregúntale al asistente:</p>
+              <div class="quick-chips">
+                <button type="button" class="chip-btn p2-quick-q" data-q="¿Qué significa hándicap?">¿Qué es hándicap?</button>
+                <button type="button" class="chip-btn p2-quick-q" data-q="¿Cómo se calcula la cuota 1.85?">¿Cómo funciona 1.85?</button>
+                <button type="button" class="chip-btn p2-quick-q" data-q="¿Qué es Más de 2.5 goles?">¿Qué es +2.5 goles?</button>
+              </div>
+              <label for="p2-ia-input" class="sr-only">Escribe tu pregunta para el Asistente IA</label>
+              <div class="ia-input-row">
+                <input type="text" id="p2-ia-input" class="text-input" placeholder="Ej. ¿Qué significa hándicap?" value="¿Qué significa hándicap?">
+                <button type="button" class="btn-accent btn-sm" id="p2-ia-ask">Explicar</button>
+              </div>
+              <div id="p2-ia-confirm-box" class="ia-confirm" hidden>
+                <p>¿Confirmas que deseas que el Asistente IA traduzca este término a lenguaje cotidiano?</p>
+                <div class="btn-group">
+                  <button type="button" class="btn-accent btn-sm" id="p2-ia-yes">Sí, mostrar explicación</button>
+                  <button type="button" class="btn-secondary btn-sm" id="p2-ia-no">Cancelar</button>
+                </div>
+              </div>
+              <div id="p2-ia-response" class="ia-answer-card">
+                💡 Elige una pregunta rápida o escribe tu duda para obtener una explicación sin tecnicismos.
+              </div>
+              <div class="ia-controls">
+                <button type="button" class="btn-secondary btn-sm" id="p2-ia-why">¿Por qué veo esto?</button>
+                <button type="button" class="btn-secondary btn-sm" id="p2-ia-dismiss">No me interesa</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Zona 4: Estadísticas simplificadas con gráfico SVG dinámico -->
+          <div class="p2-section">
+            <h2>2. Estadísticas visuales (últimos 7 partidos)</h2>
+            <div class="chart-box">
+              <div class="chart-legend">
+                <span class="legend-dot"></span>
+                <span>Tendencia de rendimiento del equipo local</span>
+              </div>
+              <svg viewBox="0 0 260 105" class="simple-line-chart" role="img" aria-label="Gráfico de tendencia de rendimiento del equipo seleccionado">
+                <!-- Líneas guía -->
+                <line x1="10" y1="20" x2="250" y2="20" stroke="#E5E7EB" stroke-width="1"/>
+                <line x1="10" y1="50" x2="250" y2="50" stroke="#E5E7EB" stroke-width="1"/>
+                <line x1="10" y1="80" x2="250" y2="80" stroke="#E5E7EB" stroke-width="1"/>
+                <!-- Línea dinámica -->
+                <polyline id="p2-chart-line" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
+                  points="10,72 52,58 94,64 136,48 178,42 220,30 250,22" />
+                <circle id="p2-chart-dot" cx="250" cy="22" r="5.5" fill="#FF4D00" stroke="#111111" stroke-width="2"/>
+                <text x="10" y="98" fill="#555555" font-size="9" font-family="system-ui">J1</text>
+                <text x="94" y="98" fill="#555555" font-size="9" font-family="system-ui">J3</text>
+                <text x="178" y="98" fill="#555555" font-size="9" font-family="system-ui">J5</text>
+                <text x="242" y="98" fill="#111111" font-size="9" font-weight="700" font-family="system-ui">Hoy</text>
+              </svg>
+              <p id="p2-stat-summary" class="stat-caption">
+                Real Madrid ganó 4 de sus últimos 5 partidos como local y promedia 2.4 goles por encuentro.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 3: USUARIOS CON NECESIDADES MODERNAS
+         ===================================================================== -->
+    <section id="pantalla3" class="view-section" aria-labelledby="titulo-p3" hidden>
+      <div class="view-header-row">
+        <div>
+          <span class="segment-badge">PANTALLA 3 · USUARIOS CON NECESIDADES MODERNAS</span>
+          <h1 id="titulo-p3" class="view-title">Panel Analítico y Seguimiento</h1>
+        </div>
+        <button type="button" class="btn-secondary btn-sm nav-trigger" data-target="inicio">← Volver al inicio</button>
+      </div>
+
+      <div class="app-workspace">
+        <!-- Zona 1: Encabezado + Tarjetas KPI -->
+        <div class="wireframe-topbar">
+          <span class="wireframe-title">BETPLAY ARENA · DATA HUB</span>
+          <span class="balance-chip">Retorno mensual: +S/ 148.50</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Apuestas este mes</span>
+            <strong class="kpi-value">14</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Tasa de acierto</span>
+            <strong class="kpi-value">64%</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Cuota promedio</span>
+            <strong class="kpi-value">1.94</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Balance neto</span>
+            <strong class="kpi-value kpi-positive">+S/ 148.50</strong>
+          </div>
+        </div>
+
+        <!-- Zona 2: Resumen de apuestas recientes (Tabla con filtro y scroll horizontal en móvil) -->
+        <div class="p3-block">
+          <div class="p3-row-header">
+            <h2>1. Resumen de apuestas recientes</h2>
+            <div class="filter-inline">
+              <label for="p3-status-filter">Estado:</label>
+              <select id="p3-status-filter" class="inline-select">
+                <option value="todas">Todas (4)</option>
+                <option value="ganada">Ganadas</option>
+                <option value="pendiente">En curso</option>
+                <option value="finalizada">Finalizadas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table" id="p3-bets-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Deporte</th>
+                  <th>Evento y selección</th>
+                  <th>Monto</th>
+                  <th>Cuota</th>
+                  <th>Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-status="ganada">
+                  <td>09/12/26</td>
+                  <td>⚽ Fútbol</td>
+                  <td><strong>Real Madrid vs Sevilla</strong> · Gana Local</td>
+                  <td>S/ 40.00</td>
+                  <td>1.75</td>
+                  <td><span class="status-badge status-win">Ganada (+S/ 70.00)</span></td>
+                </tr>
+                <tr data-status="pendiente">
+                  <td>10/12/26</td>
+                  <td>🎾 Tenis</td>
+                  <td><strong>C. Alcaraz vs J. Sinner</strong> · +21.5 juegos</td>
+                  <td>S/ 30.00</td>
+                  <td>1.90</td>
+                  <td><span class="status-badge status-live">En curso</span></td>
+                </tr>
+                <tr data-status="finalizada">
+                  <td>06/12/26</td>
+                  <td>🏀 Básquet</td>
+                  <td><strong>Lakers vs Celtics</strong> · Gana Lakers</td>
+                  <td>S/ 25.00</td>
+                  <td>2.25</td>
+                  <td><span class="status-badge status-loss">Finalizada</span></td>
+                </tr>
+                <tr data-status="ganada">
+                  <td>03/12/26</td>
+                  <td>⚽ Fútbol</td>
+                  <td><strong>Arsenal vs Chelsea</strong> · Ambos anotan</td>
+                  <td>S/ 50.00</td>
+                  <td>1.88</td>
+                  <td><span class="status-badge status-win">Ganada (+S/ 94.00)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="responsive-split">
+          <!-- Zona 3: IA para consultar estadísticas y datos -->
+          <aside class="ia-box" aria-label="IA para consultar estadísticas y datos">
+            <div class="ia-header">
+              <div class="ia-title-wrap">
+                <span class="ia-badge">IA</span>
+                <strong>2. IA para consultar estadísticas y datos</strong>
+              </div>
+              <label class="switch-label" for="p3-ia-toggle">
+                <input type="checkbox" id="p3-ia-toggle" checked>
+                <span>Activa</span>
+              </label>
+            </div>
+            <div id="p3-ia-body">
+              <label for="p3-ia-query" class="ia-label">Selecciona una consulta analítica:</label>
+              <div class="ia-input-row">
+                <select id="p3-ia-query" class="inline-select">
+                  <option value="historico">Rendimiento histórico últimos 10 encuentros (Real Madrid vs Barça)</option>
+                  <option value="gasto">Auditoría de mi balance neto y gestión de saldo</option>
+                  <option value="racha">Equipos con mejor racha defensiva esta semana</option>
+                </select>
+                <button type="button" class="btn-accent btn-sm" id="p3-ia-run">Analizar</button>
+              </div>
+              <div id="p3-ia-confirm-box" class="ia-confirm" hidden>
+                <p>¿Confirmas que deseas cruzar tus apuestas recientes con estadísticas históricas verificadas?</p>
+                <div class="btn-group">
+                  <button type="button" class="btn-accent btn-sm" id="p3-ia-yes">Confirmar análisis</button>
+                  <button type="button" class="btn-secondary btn-sm" id="p3-ia-no">Cancelar</button>
+                </div>
+              </div>
+              <div id="p3-ia-result" class="ia-answer-card">
+                📊 Selecciona una consulta y confirma para generar el informe estadístico.
+              </div>
+              <div class="ia-controls">
+                <button type="button" class="btn-secondary btn-sm" id="p3-ia-why">¿Por qué veo esto?</button>
+                <button type="button" class="btn-secondary btn-sm" id="p3-ia-dismiss">No me interesa</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Zona 4: Línea de tiempo del rendimiento de diversos equipos -->
+          <div class="p3-block">
+            <div class="p3-row-header">
+              <h2>3. Línea de tiempo de rendimiento</h2>
+              <div class="filter-inline">
+                <label for="p3-team-filter">Equipo:</label>
+                <select id="p3-team-filter" class="inline-select">
+                  <option value="todos">Todos los equipos</option>
+                  <option value="real-madrid">Real Madrid</option>
+                  <option value="man-city">Man. City</option>
+                  <option value="celtics">Boston Celtics</option>
+                </select>
+              </div>
+            </div>
+
+            <ol class="timeline-list" id="p3-timeline">
+              <li class="timeline-item" data-team="real-madrid">
+                <div class="timeline-top">
+                  <span class="timeline-date">Jornada 15 · 09/12/26</span>
+                  <span class="perf-pill">92% forma</span>
+                </div>
+                <strong>Real Madrid (Fútbol):</strong> 4 victorias al hilo en liga. Promedio de 16.4 remates por partido.
+                <div class="perf-bar"><span style="width: 92%"></span></div>
+              </li>
+              <li class="timeline-item" data-team="man-city">
+                <div class="timeline-top">
+                  <span class="timeline-date">Jornada 14 · 06/12/26</span>
+                  <span class="perf-pill">84% forma</span>
+                </div>
+                <strong>Manchester City (Fútbol):</strong> Valla invicta en los últimos 2 encuentros como local.
+                <div class="perf-bar"><span style="width: 84%"></span></div>
+              </li>
+              <li class="timeline-item" data-team="celtics">
+                <div class="timeline-top">
+                  <span class="timeline-date">Semana 8 · 04/12/26</span>
+                  <span class="perf-pill">88% forma</span>
+                </div>
+                <strong>Boston Celtics (NBA):</strong> 41.2% de efectividad en triples durante la gira visitante.
+                <div class="perf-bar"><span style="width: 88%"></span></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>BETPLAY ARENA</strong> · Prototipo UX/UI basado en principios HCI · +18 Juego Responsable</p>
+      <p class="footer-sub">Paleta 60-30-10 (Naranja · Blanco · Negro) · Accesibilidad WCAG AA</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
